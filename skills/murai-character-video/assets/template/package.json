@@ -1,0 +1,21 @@
+{
+  "name": "murai-character-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Explainer out/video.mp4 --codec=h264 --pixel-format=yuv420p --audio-codec=aac"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "remotion": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166"
+  }
+}

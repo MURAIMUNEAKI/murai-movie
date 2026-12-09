@@ -1,0 +1,37 @@
+# Local credentials, tokens, upload sessions, and results
+.local/
+.env
+.env.*
+!.env.example
+client_secrets*.json
+client_secret*.json
+*token*.json
+*credentials*.json
+*checkpoint*.json
+*upload-state*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.log
+local-config.*
+local_config.*
+# Generated projects and media (starter assets remain tracked)
+work/
+out/
+node_modules/
+dist/
+build/
+.cache/
+.remotion/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.mp4
+*.wav
+*.zip
+.DS_Store
+Thumbs.db

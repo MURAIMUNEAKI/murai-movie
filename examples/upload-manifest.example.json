@@ -1,0 +1,18 @@
+{
+  "videos": [
+    {
+      "key": "lesson-01",
+      "video": "../work/lesson-01/out/video.mp4",
+      "thumbnail": "../work/lesson-01/out/thumbnail.png",
+      "captions": "../work/lesson-01/out/video.srt",
+      "title": "指定資料の解説 第1回",
+      "description": "ここを資料名・説明・出典URL・タイムスタンプに置き換えてください。合成音声・AI画像による解説です。",
+      "tags": ["解説", "学習"],
+      "categoryId": "27",
+      "language": "ja",
+      "captionName": "日本語",
+      "madeForKids": false,
+      "containsSyntheticMedia": true
+    }
+  ]
+}

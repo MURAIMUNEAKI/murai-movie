@@ -1,0 +1,6 @@
+interface:
+  display_name: "村井キャラ解説動画・サムネ"
+  short_description: "村井キャラの口パク・手の動き付き解説動画と濃紺金サムネを統一制作"
+  default_prompt: "$murai-character-video を使って、指定した資料を村井キャラの解説動画とサムネイルにしてください。"
+policy:
+  allow_implicit_invocation: true
