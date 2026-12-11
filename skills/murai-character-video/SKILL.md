@@ -9,7 +9,7 @@ description: 村井キャラクターの表情・ポーズを切り替える日�
 
 ## 制作の基準
 
-- 本編：1920×1080、30fps、H.264/AAC。淡いクリームの背景、深い青緑の見出し、ミントと金の図解を既定にする。
+- 本編：1920×1080、30fps、H.264/AAC。濃紺と明るい青灰を使い分け、ミントと金で着目点を示す。比較、工程、記載例、内訳、チェックなど、説明に合った画面を選び、音声に合わせて表示・強調する。
 - 人物：同梱10ポーズを使い、右下に小さく配置。**可視の頭頂〜胴体下端を325px**に統一し、顔の横位置を合わせる。横に伸ばした手や透明余白で人物全体を縮めない。人物ラベルは表示しない。
 - 口：ナレーションWAVのRMSから開度を計算し、無音では閉じる。音素認識の厳密なリップシンクではない。手は胴体と別に手首から動かし、休止ポーズは静止させる。
 - 音声：WindowsのMicrosoft Ichiro、SpeakingRate=1.14を既定とする男性合成音声。本人の声のクローンではない。環境に無い場合は、利用可能な音声を確かめて代替を明示する。
@@ -22,7 +22,7 @@ description: 村井キャラクターの表情・ポーズを切り替える日�
 
 新規プロジェクトは `python scripts/bootstrap.py --target <空の新規フォルダ> --title <動画タイトル> --source-url <出典URL>` で初期化する。既存フォルダに衝突したら上書きしない。生成後は [制作手順と台本形式](references/production.md) に従い、音声→WAV実尺の字幕と尺→口パク→Remotionの順に作る。
 
-編集素材は `assets/template/` に自己完結している。10透過PNGは `public/character/`、原画像は `public/references/`、人物の合成は `src/Avatar.tsx`。既存案件へ移植する場合も、動画のtimelineや絶対パスへの依存を持ち込まない。サイズ・口・手の調整時は [人物と画面の仕様](references/visual-format.md) を読む。
+編集素材は `assets/template/` に自己完結している。説明画面は `src/ExplainUI.tsx`。使い分けとデータ形式は [説明画面の選び方](references/visual-format.md#説明画面の選び方) を参照。10透過PNGは `public/character/`、原画像は `public/references/`、人物の合成は `src/Avatar.tsx`。既存案件へ移植する場合も、動画のtimelineや絶対パスへの依存を持ち込まない。サイズ・口・手の調整時は [人物と画面の仕様](references/visual-format.md) を読む。
 
 ## サムネと投稿素材
 

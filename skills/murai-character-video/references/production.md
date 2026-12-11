@@ -19,7 +19,7 @@ npx remotion render src/index.ts Explainer out/video.mp4 --codec=h264 --pixel-fo
 
 ## 入力
 
-`config.json` はseriesLabel、episodeLabel、title、sourceUrl、sourceLabelを持つ。人物や背景のデザインは保持し、題材固有の文字列をここへ入れる。
+`config.json` はseriesLabel、episodeLabel、title、sourceUrl、sourceLabelを持つ。人物の配置は維持し、題材固有の文字列をここへ入れる。説明画面は各場面の `kind` で選ぶ。
 
 `script.json` は場面配列。以下は形式例であり、そのまま完成台本にしない。
 
@@ -43,6 +43,8 @@ npx remotion render src/index.ts Explainer out/video.mp4 --codec=h264 --pixel-fo
   }
 ]
 ```
+
+`kind` と任意の `items[].cue`・`items[].amount` は [説明画面の選び方](visual-format.md#説明画面の選び方) を参照。
 
 idは英数字・ハイフン・アンダースコア。speak省略時はtextで音声を作る。法律用語や人名の難読はspeakで調整し、字幕の正式表記は保つ。原文各節をカバーし、重要な例外を落とさず、時点のある数字を断定的な永久事実にしない。
 
