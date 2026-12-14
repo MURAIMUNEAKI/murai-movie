@@ -9,7 +9,7 @@
 - 原文の要点と重要な例外を、場面ごとの台本・図解・ナレーション・2行以内の字幕へ整理。
 - Remotionで1920×1080／30fps／H.264・AACの動画を生成。濃紺と明るい青灰を使い分け、ミントと金で要点を強調。比較・工程・記載例・内訳・チェックなどの説明画面がナレーションに合わせて動きます。
 - 同梱10ポーズを切り替え、人物の可視高を325pxに統一して右下へ配置。口は音声の強弱で開閉、手は手首から動きます。人物名のラベルは表示しません。
-- WindowsのMicrosoft Ichiroで男性音声を合成。音声実尺から尺・字幕SRT・タイムスタンプ・口パクデータを生成。
+- VOICEVOXの青山龍星（ノーマル）で男性音声を合成。音声実尺から尺・字幕SRT・タイムスタンプ・口パクデータを生成。
 - 承認参照と同じ濃紺×金、右の人物、左の白／金の大見出しでYouTubeサムネイルを制作。
 - 各動画のタイトル、概要欄、タグ、台本、出典、字幕、サムネイルを整理。
 - 本人OAuthとチャンネルID照合で、manifestの任意数の動画とサムネイルを投稿。既定は非公開、checkpointで再開と重複防止。
@@ -21,7 +21,7 @@
 
 - Codex等のエージェント環境。資料調査や画像生成を依頼する場合は、その機能が利用できること。
 - Node.js：Remotion対応版（例：22.13以降の22系、24系）。Python 3.10以上。
-- 既定の音声生成はWindows PowerShell 5.1とMicrosoft Ichiroを使用。Windows以外では任意のTTSでWAVを用意して、タイムライン以降を実行します。
+- 既定の音声生成には、[公式VOICEVOX](https://voicevox.hiroshiba.jp/product/aoyama_ryusei/) の起動が必要です。ローカルエンジンの127.0.0.1:50021を利用します。
 - 投稿には本人のGoogleアカウント／YouTubeチャンネル、本人が管理するGoogle Cloudプロジェクトが必要。動画制作のみならYouTube認証は不要です。
 
 Codex・画像生成・外部TTS等の料金、Remotionの商用利用条件、Google APIの割当や投稿制限は各サービスで確認してください。MITライセンスは、それらの料金や条件を免除するものではありません。
@@ -60,7 +60,7 @@ npm ci
 プロジェクトフォルダ内で実行します。
 
 ```powershell
-powershell.exe -NoProfile -File generate-narration.ps1
+python -X utf8 generate-narration.py
 python -X utf8 build-timeline.py --episode video
 python -X utf8 tools/build-speech-envelope.py
 npm run typecheck
@@ -78,7 +78,9 @@ npm run render
 
 詳しい [サムネイル生成プロンプト](skills/murai-character-video/references/thumbnail-prompts.md) に従い、日本語・章番号・余白を視認します。投稿用は1280×720、PNGまたはJPEG、2MB未満で `out/thumbnail.png` 等へ保存します。
 
-タイトル、概要欄、タグも内容から作成します。概要欄には出典URL・年度・チャプター、必要に応じて合成音声／AI画像と架空例の説明を入れます。権利のある資料と素材を使い、誤解を招く本人発言・保証の表示をしないでください。
+タイトル、概要欄、タグも内容から作成します。青山龍星を使った動画の概要欄には `VOICEVOX:青山龍星` を記載します。概要欄には出典URL・年度・チャプター、必要に応じて合成音声／AI画像と架空例の説明を入れます。権利のある資料と素材を使い、誤解を招く本人発言・保証の表示をしないでください。
+
+企業・個人事業主、企業などと契約した個人が青山龍星の音声を使用した作品を公開する場合、収益の有無にかかわらず、投稿名義主は事前にななはぴの許可を得てください。[VirVox Projectの利用規約](https://virvoxproject.wixsite.com/official/voicevoxの利用規約)
 
 ## 5. 本人のYouTube OAuthを設定
 
@@ -191,7 +193,7 @@ python -m unittest discover -s tests -v
 
 テストは実認証・通信・外部投稿を行いません。bootstrap新規作成と上書き拒否、チャンネル不一致、private既定、明示の公開フラグ、追加字幕既定off、HTTP308、送信完了直後からの再開、完了keyスキップ、変更入力の拒否、同時起動防止を確認します。実際の認証や投稿は利用者本人の環境で検証してください。
 
-配布前には、新規bootstrap→npm ci→型検査→サンプル音声・字幕・口パク生成→15.7秒のMP4書き出しを実行確認しています。動画は1920×1080／30fps／H.264・AACで、代表フレームも視認しました。個人のOAuthを使う実アップロードはこの検証に含めていません。
+初版の配布前には、新規bootstrap→npm ci→型検査→サンプル音声・字幕・口パク生成→15.7秒のMP4書き出しを実行確認しています。動画は1920×1080／30fps／H.264・AACで、代表フレームも視認しました。個人のOAuthを使う実アップロードはこの検証に含めていません。
 
 - `skills/murai-character-video/`：導入するスキル。画像、Remotionスターター、制作と投稿の補助スクリプトを同梱。
 - `scripts/youtube_upload.py`：リポジトリからの投稿入口。実装はスキル側と共通。
