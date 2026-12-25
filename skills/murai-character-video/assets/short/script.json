@@ -1,0 +1,135 @@
+[
+  {
+    "id": "cut0",
+    "title": "テーマ",
+    "headline": "注目点",
+    "kicker": "解説",
+    "gesture": 0,
+    "graph": false,
+    "visual": {
+      "items": [
+        {
+          "label": "テーマ"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "text": "資料に沿ってナレーションを作成します。"
+      }
+    ]
+  },
+  {
+    "id": "cut1",
+    "title": "比較",
+    "headline": "数値",
+    "kicker": "解説",
+    "gesture": 1,
+    "graph": true,
+    "visual": {
+      "items": [
+        {
+          "label": "比較"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "text": "資料に沿ってナレーションを作成します。"
+      }
+    ],
+    "bars": [
+      [
+        "比較元",
+        1
+      ],
+      [
+        "比較先",
+        2
+      ]
+    ],
+    "unit": "件",
+    "label": "比較",
+    "value": "２倍"
+  },
+  {
+    "id": "cut2",
+    "title": "変化",
+    "headline": "ポイント",
+    "kicker": "解説",
+    "gesture": 0,
+    "graph": true,
+    "visual": {
+      "items": [
+        {
+          "label": "変化"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "text": "資料に沿ってナレーションを作成します。"
+      }
+    ]
+  },
+  {
+    "id": "cut3",
+    "title": "具体例",
+    "headline": "解説",
+    "kicker": "解説",
+    "gesture": 1,
+    "graph": true,
+    "visual": {
+      "items": [
+        {
+          "label": "具体例"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "text": "資料に沿ってナレーションを作成します。"
+      }
+    ]
+  },
+  {
+    "id": "cut4",
+    "title": "影響",
+    "headline": "要点",
+    "kicker": "解説",
+    "gesture": 2,
+    "graph": true,
+    "visual": {
+      "items": [
+        {
+          "label": "影響"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "text": "資料に沿ってナレーションを作成します。"
+      }
+    ]
+  },
+  {
+    "id": "cut5",
+    "title": "まとめ",
+    "headline": "結論",
+    "kicker": "解説",
+    "gesture": 3,
+    "graph": false,
+    "visual": {
+      "items": [
+        {
+          "label": "まとめ"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "text": "資料に沿ってナレーションを作成します。"
+      }
+    ]
+  }
+]
