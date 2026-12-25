@@ -94,3 +94,4 @@ export const Avatar=({pose,localFrame,alpha=1,still=false,openingOverride=0}:{po
  },[assets,rig,opening,localFrame,pose,still]);
  return <canvas ref={ref} width={780} height={690} style={{position:'absolute',inset:0,width:'100%',height:'100%',opacity:alpha}}/>;
 };
+
