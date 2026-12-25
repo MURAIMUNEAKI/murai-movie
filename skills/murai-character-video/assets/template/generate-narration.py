@@ -11,7 +11,7 @@ import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VOICE = '青山龍星'
+VOICE = '玄野武宏'
 STYLE = 'ノーマル'
 CREDIT = f'VOICEVOX:{VOICE}'
 HTTP = urllib.request.OpenerDirector()
@@ -66,7 +66,7 @@ def main():
         for style in speaker['styles'] if style['name'] == STYLE
     ]
     if len(matches) != 1:
-        parser.exit(1, 'The local engine does not provide 青山龍星 (ノーマル). Check the installed VOICEVOX voice.\n')
+        parser.exit(1, 'The local engine does not provide 玄野武宏 (ノーマル). Check the installed VOICEVOX voice.\n')
     speaker = matches[0]
 
     output = ROOT / 'public' / 'narration'
