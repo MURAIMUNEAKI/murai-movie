@@ -2,7 +2,7 @@
 
 ## スターター
 
-Python、Node.jsとRemotionを使う。日本語音声の既定はVOICEVOXの青山龍星（ノーマル、速度1.0）。[公式VOICEVOX](https://voicevox.hiroshiba.jp/product/aoyama_ryusei/) を起動して、127.0.0.1:50021のエンジンに接続する。新規フォルダへコピーしたあと、次をプロジェクト内で実行する。
+Python、Node.jsとRemotionを使う。日本語音声の既定はVOICEVOXの玄野武宏（ノーマル、速度1.0）。[公式VOICEVOX](https://voicevox.hiroshiba.jp/) を起動して、127.0.0.1:50021のエンジンに接続する。新規フォルダへコピーしたあと、次をプロジェクト内で実行する。
 
 ```powershell
 npm install
@@ -17,9 +17,9 @@ npx remotion render src/index.ts Explainer out/video.mp4 --codec=h264 --pixel-fo
 
 環境の実際の制限に応じて並列数を調整する。複数章の台本・資料調査・素材制作を並列化する場合は、担当範囲と出力先を分ける。共有のtimelineや一時ファイルを同時に上書きしない。章数、動画長、投稿先はユーザーの指定を優先する。
 
-音声生成は `speak` があればそちらを読み、1文ずつモノラルPCM WAVを保存する。音源とクレジットは `public/narration/voice-settings.json` に記録し、YouTube概要欄に `VOICEVOX:青山龍星` を入れる。以前のWindows音声生成スクリプト（`generate-narration.ps1`）は、既存作品の音声を再生成する場合などに明示して使う。
+音声生成は `speak` があればそちらを読み、1文ずつモノラルPCM WAVを保存する。音源とクレジットは `public/narration/voice-settings.json` に記録し、YouTube概要欄に `VOICEVOX:玄野武宏` を入れる。以前のWindows音声生成スクリプト（`generate-narration.ps1`）は、既存作品の音声を再生成する場合などに明示して使う。
 
-企業・個人事業主、企業などと契約した個人が青山龍星の音声を使用した作品を公開する場合、収益の有無にかかわらず、投稿名義主は事前にななはぴの許可を得てください。[VirVox Projectの利用規約](https://virvoxproject.wixsite.com/official/voicevoxの利用規約)
+公開前にクレジットと禁止事項を確認する。特定の政治団体の宣伝や過度な賛美、誹謗中傷に使用しない。[VirVox Projectの利用規約](https://virvoxproject.wixsite.com/official/voicevoxの利用規約)
 
 ## 入力
 
