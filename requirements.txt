@@ -1,1 +1,3 @@
 -r skills/murai-character-video/requirements-youtube.txt
+Pillow>=10
+numpy>=1.24

@@ -1,86 +1,36 @@
-# murai-movie — 村井キャラの解説動画を作り、自分のYouTubeへ投稿
+# 村井動画　横型解説と縦ショート
 
-指定したWebページ・PDF・文章から、日本語の図解・音声・字幕付き動画と投稿素材を作るCodexスキルです。**各利用者がGitHubをダウンロードして制作し、本人のYouTubeチャンネルへ投稿します。作者のチャンネルへ送る機能や共通の認証情報はありません。**
+WebページやPDFをもとに、正面の村井キャラクターが図表で解説します。動画とサムネイル、字幕、台本、投稿文を作成します。
 
-題材、章数、動画の長さ、出典、タイトルは自由に指定できます。特定サイトや18章シリーズには固定していません。調査・台本化・画像生成には対応するCodex／ChatGPTの機能が必要です。URLを貼るだけで内容確認や本人認証をせず自動公開するプログラムではありません。
+| 依頼例 | 形式 | 人物の高さ（通常 → 図表） |
+|---|---|---|
+| 村井動画でこの資料を解説して | 横型 1920×1080 | 760 → 380px |
+| 村井動画で縦ショート | 縦型 1080×1920、約40秒 | 680 → 340px |
 
-## 内容と機能
+肩から指先まで一体の4ポーズを使い、図表を見せるときは人物を右下に移動します。口は音量と推定した音素に合わせて12段階で開閉します。冒頭0.2秒にサムネイルを表示し、解説中はBGMを抑えます。
 
-- 原文の要点と重要な例外を、場面ごとの台本・図解・ナレーション・2行以内の字幕へ整理。
-- Remotionで1920×1080／30fps／H.264・AACの動画を生成。濃紺と明るい青灰を使い分け、ミントと金で要点を強調。比較・工程・記載例・内訳・チェックなどの説明画面がナレーションに合わせて動きます。
-- 同梱10ポーズを切り替え、人物の可視高を325pxに統一して右下へ配置。口は音声の強弱で開閉、手は手首から動きます。人物名のラベルは表示しません。
-- VOICEVOXの青山龍星（ノーマル）で男性音声を合成。音声実尺から尺・字幕SRT・タイムスタンプ・口パクデータを生成。
-- 承認参照と同じ濃紺×金、右の人物、左の白／金の大見出しでYouTubeサムネイルを制作。
-- 各動画のタイトル、概要欄、タグ、台本、出典、字幕、サムネイルを整理。
-- 本人OAuthとチャンネルID照合で、manifestの任意数の動画とサムネイルを投稿。既定は非公開、checkpointで再開と重複防止。
-- **動画に焼き込んだ字幕は既定ON、YouTubeのオン／オフ式の追加字幕は既定OFF**。字幕の重なりとAPI割当の消費を避けます。SRTは生成し、希望する場合だけ追加字幕として送れます。
+## 導入
 
-口の動きは音量に同期する方式で、発音別の厳密なリップシンクではありません。本人の録音音声や声のクローンではなく、同梱画像もAI生成の解説用素材です。人物が内容を実際に発言・確認・保証したという意味ではありません。[素材について](ASSET_NOTICE.md) も確認してください。
+Code → Download ZIP で展開し、[スキル一式](skills/murai-character-video) を ~/.codex/skills/ にコピーしてCodexを再読み込みします。既存版は退避してから置き換えてください。
 
-## 必要環境・利用条件
+- 共通　Python 3.10以上と[公式VOICEVOX](https://voicevox.hiroshiba.jp/)を使用。玄野武宏（ノーマル、速度1.05）を選択し、概要欄に VOICEVOX:玄野武宏 を記載します。声のモデルと本人の録音は同梱していません。
+- 横型　Node.js とRemotion。[制作手順](skills/murai-character-video/references/colorful.md)と[サムネイル](skills/murai-character-video/references/news-thumbnail.md)を参照してください。
+- 縦型　Windows、メイリオ太字、Pillow、NumPy、FFmpeg。[約40秒のショート制作手順](skills/murai-character-video/references/short.md)を参照してください。
 
-- Codex等のエージェント環境。資料調査や画像生成を依頼する場合は、その機能が利用できること。
-- Node.js：Remotion対応版（例：22.13以降の22系、24系）。Python 3.10以上。
-- 既定の音声生成には、[公式VOICEVOX](https://voicevox.hiroshiba.jp/product/aoyama_ryusei/) の起動が必要です。ローカルエンジンの127.0.0.1:50021を利用します。
-- 投稿には本人のGoogleアカウント／YouTubeチャンネル、本人が管理するGoogle Cloudプロジェクトが必要。動画制作のみならYouTube認証は不要です。
+## 新規案件
 
-Codex・画像生成・外部TTS等の料金、Remotionの商用利用条件、Google APIの割当や投稿制限は各サービスで確認してください。MITライセンスは、それらの料金や条件を免除するものではありません。
+リポジトリ直下で、作りたい形式のコマンドを実行します。コピー先は新規または空のフォルダを指定します。
 
-## 1. ダウンロードとスキル導入
-
-GitHubの **Code → Download ZIP** で展開するか、次を実行します。
-
-```powershell
-git clone https://github.com/MURAIMUNEAKI/murai-movie.git
-cd murai-movie
+```text
+python skills/murai-character-video/scripts/bootstrap.py --target work/lesson-01 --title "横型解説"
+python skills/murai-character-video/scripts/bootstrap.py --short --target work/short-01 --title "縦ショート"
 ```
 
-`skills/murai-character-video` を自分のCodexのスキルフォルダ（一般的には `~/.codex/skills/`）へコピーし、Codexを再読み込みします。既に同名スキルがある場合は、内容を確認してバックアップしてから更新してください。スキルはスターター・画像・補助スクリプトを含み、他案件のフォルダや認証には依存しません。
+生成先の config.json と script.json を資料に合わせて編集し、形式ごとの手順で音声・字幕・映像を生成します。従来版のみ --style classic を指定します。[素材の説明](ASSET_NOTICE.md)もご覧ください。
 
-依頼例：
+## 投稿
 
-> $murai-character-video この資料を章ごとの解説動画にしてください。10ポーズの人物サイズをそろえて音声・動画内字幕を付け、濃紺と金のサムネイル、YouTube用タイトル・概要欄・タグも用意してください。まずローカルに作成してください。
-
-## 2. 新規プロジェクトを作る
-
-リポジトリのルートで実行します。環境によって `python` を `python3` に読み替えてください。
-
-```powershell
-python skills/murai-character-video/scripts/bootstrap.py --target work/lesson-01 --title "指定資料の解説" --source-url "https://example.com/source"
-cd work/lesson-01
-npm ci
-```
-
-コピー先は新規または空のフォルダのみ。既存ファイルは上書きせず停止します。`work/` はGit対象外なので各案件の情報を配布ソースと分離できます。複数章を並列制作するときは、`lesson-02` など章ごとにフォルダを分けます。
-
-`config.json` のシリーズ名・回番号・出典と、`script.json` の見出し・図解・説明文を資料に合わせて編集します。比較・フロー・記載例などは `kind`、ナレーションと同期する項目は `cue` で指定できます。読み補正は `speak` を使います。形式は [制作手順](skills/murai-character-video/references/production.md) にあります。
-
-## 3. 音声・字幕・本編を生成
-
-プロジェクトフォルダ内で実行します。
-
-```powershell
-python -X utf8 generate-narration.py
-python -X utf8 build-timeline.py --episode video
-python -X utf8 tools/build-speech-envelope.py
-npm run typecheck
-npx remotion still src/index.ts AvatarSmoke out/avatar-smoke.png --frame=20
-npm run render
-```
-
-完成動画は `out/video.mp4`、任意の外部字幕素材は `out/video.srt`。台本、`chapters.txt`、`captions.json` も出力します。`npm run dev` でStudioを開けます。既定音声がない場合は `public/narration/<scene-id>-<line-index>.wav` を別のTTSで用意してから、タイムライン以降を実行してください。
-
-原文の例外、統計の時点、架空例と実在データ、難読語を確認します。本編を再生し、音声・文字切れ・字幕と人物の重なり・ポーズ間の人物サイズを確認してから投稿してください。
-
-## 4. サムネイルと投稿文
-
-`public/references/approved-thumbnail.png` は**デザイン参照**です。画像生成で人物・背景・配色を維持し、題材に合わせて章番号、白1行＋金1行の大見出し、下の短い補足を変更します。参照の「第1章」や元テーマの文字をそのまま別資料に使わないでください。
-
-詳しい [サムネイル生成プロンプト](skills/murai-character-video/references/thumbnail-prompts.md) に従い、日本語・章番号・余白を視認します。投稿用は1280×720、PNGまたはJPEG、2MB未満で `out/thumbnail.png` 等へ保存します。
-
-タイトル、概要欄、タグも内容から作成します。青山龍星を使った動画の概要欄には `VOICEVOX:青山龍星` を記載します。概要欄には出典URL・年度・チャプター、必要に応じて合成音声／AI画像と架空例の説明を入れます。権利のある資料と素材を使い、誤解を招く本人発言・保証の表示をしないでください。
-
-企業・個人事業主、企業などと契約した個人が青山龍星の音声を使用した作品を公開する場合、収益の有無にかかわらず、投稿名義主は事前にななはぴの許可を得てください。[VirVox Projectの利用規約](https://virvoxproject.wixsite.com/official/voicevoxの利用規約)
+投稿は明示的に依頼されたときだけ行います。既定は非公開、追加字幕は任意です。動画の制作だけならYouTube認証は不要です。
 
 ## 5. 本人のYouTube OAuthを設定
 
@@ -118,7 +68,7 @@ token、checkpoint、チャンネル情報、動画ID、再開session URLは `.l
     {
       "key": "lesson-01",
       "video": "lesson-01/out/video.mp4",
-      "thumbnail": "lesson-01/out/thumbnail.png",
+      "thumbnail": "lesson-01/public/thumbnail.jpg",
       "captions": "lesson-01/out/video.srt",
       "title": "指定資料の解説 第1回",
       "description": "説明・出典URL・チャプターを記入。合成音声・AI画像による解説です。",
@@ -172,7 +122,7 @@ python scripts/youtube_upload.py upload --manifest work/upload-manifest.json --e
 
 | 状況 | 対応 |
 |---|---|
-| 既定音声がない | Windowsの音声設定を確認するか、別TTSで命名規則に沿うWAVを用意。本人の声として表示しません。 |
+| 既定音声がない | 公式VOICEVOXで玄野武宏とエンジンの起動を確認。本人の声として表示しません。 |
 | npmやブラウザー導入が失敗 | Node.js対応版、ネット制限、Remotionの案内を確認。 |
 | チャンネル不一致 | アップロードは開始しません。名前・IDを確認し、本人が `channels --reauthorize` で選び直します。 |
 | OAuth権限・テストユーザー | 自分のCloudプロジェクトの同意画面、テストユーザー、必要scopeを確認。他人のclientは共有しません。 |
